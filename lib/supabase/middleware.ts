@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PROTECTED_PREFIXES = [
+  "/home",
   "/dashboard",
   "/writing",
   "/reading",
@@ -26,7 +27,7 @@ export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
   const url = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
   if (!url || !anonKey) {
     // Supabase env vars not set yet: treat everyone as signed out so the
@@ -70,7 +71,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user && AUTH_PAGES.includes(pathname)) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    redirectUrl.pathname = "/home";
     return NextResponse.redirect(redirectUrl);
   }
 

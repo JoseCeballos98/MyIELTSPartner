@@ -41,7 +41,7 @@ export async function signIn(
     return { error: error.message, message: null };
   }
 
-  redirect("/dashboard");
+  redirect("/home");
 }
 
 export async function signUp(
@@ -80,7 +80,7 @@ export async function signUp(
     };
   }
 
-  redirect("/dashboard");
+  redirect("/home");
 }
 
 export async function signOut() {
